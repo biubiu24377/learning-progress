@@ -1,0 +1,256 @@
+{
+  "export_date": "2026-12-09",
+  "name": "學習進度簿",
+  "source_site": "https://classwork-desk-295149.mintycake23.chatgpt.site",
+  "source_commit": "a163e73e48b84cfd68d6a4c6df9ec657d8af2762",
+  "site_version_number": 22,
+  "source_files": [
+    {
+      "path": ".openai/hosting.json",
+      "sha256": "d6552c65d88ae6f02439af2e274d9aac9d70b68c52dfe47e743f193f70053fe7"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "6cdd6eb222384a3a91626cfc47f023cb78a3c6608057739050431800b1fc6018"
+    },
+    {
+      "path": "dist/forecast-excel-grid.js",
+      "sha256": "c679fc8b6098f7f85e5723ab20afa3cb56c296c6da7b1b540895cf10cf34940b"
+    },
+    {
+      "path": "dist/forecast-export.js",
+      "sha256": "76f52576d5ee9b6816d895f44391c19910ce5fbea6ca41a9595db0023c208efc"
+    },
+    {
+      "path": "dist/forecast-template.xlsx",
+      "sha256": "07b5d64ea17208cd49272686d1e4755908cf941f45604c11fcb1ff5dc0e54b22"
+    },
+    {
+      "path": "dist/forecast.js",
+      "sha256": "8a97c5f90c27800c72f84048a0bc4836555c4471ed87f19d50d77f5d080b89a5"
+    },
+    {
+      "path": "dist/goal-planner.js",
+      "sha256": "e06ad22f234f18dece3b254dd8032659201158f311454145d8e0be8447700a80"
+    },
+    {
+      "path": "dist/holidays.js",
+      "sha256": "cf5557a2310cba2131a922f01fa24bc638e07e04152b03d4cd96544a57d4a68d"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "c24c12c54d17d860f583829367edbe9fe61c7d1ae2bfb7edfc8b34f5eefc4535"
+    },
+    {
+      "path": "dist/model.js",
+      "sha256": "970e30100cb9a1c0dedb89305d3c24882347bb06c1756adde13e3d8ff97da801"
+    },
+    {
+      "path": "dist/monthly-report-template.xlsx",
+      "sha256": "4bcf1a17116fe27f2ca42c9d5e296ff9dd6b1c059a9e1854fffa11f265fa9df8"
+    },
+    {
+      "path": "dist/monthly-report.js",
+      "sha256": "54d90f0285cb87b2a74590adb60833fa5f37ac0e036a115ce844afb46e4e8468"
+    },
+    {
+      "path": "dist/performance.js",
+      "sha256": "1722417a937b3c35096b299acbf0cd2af14c37501f223ab154883478dbecc414"
+    },
+    {
+      "path": "dist/record-order.js",
+      "sha256": "7afc9e2ad4de73e1d8563e9425d6ad80a02e3124d62fe155b551f682bca4a85e"
+    },
+    {
+      "path": "dist/styles.css",
+      "sha256": "a82598ade0379da4f240c8f70a1cfcbe56e8bcc16d6261bc26aee7a3eaad5317"
+    },
+    {
+      "path": "tests/forecast-export.mjs",
+      "sha256": "a02bbe5ed409c72083ac2ccabd1f17461a9eb1fcfd9a5a3c1930b2ab06544c83"
+    },
+    {
+      "path": "tests/forecast.mjs",
+      "sha256": "812e4a9742d9bb66700e96f73c1b19c0d2e0d9db38356101187f9a0dbbd389d8"
+    },
+    {
+      "path": "tests/goal-planner.mjs",
+      "sha256": "59668726af0c014ff64dbdbe9bcba57377695eb97f81f5b25b64fa48632a8e1c"
+    },
+    {
+      "path": "tests/monthly-report.mjs",
+      "sha256": "27536582db5b3990f08f86a508aae96098e59f75c51c59efdd3742e6f237dfec"
+    },
+    {
+      "path": "tests/record-order.mjs",
+      "sha256": "d57a72e7284d59ee860b426e9f2626e376fab64c0bfb14d146d2e911b385f2a4"
+    }
+  ],
+  "export_changes": [
+    "dist/app.js：分享網址改依目前網站計算，外部主機不使用原 ChatGPT 邀請文案。",
+    "tests/forecast-export.mjs 與 tests/monthly-report.mjs：測試產物改用跨平台暫存位置。",
+    "新增 package.json、無依賴本機伺服器與測試入口、package.mjs 子路徑測試、GitHub Pages 工作流程及中文部署文件。"
+  ],
+  "data": "不含原瀏覽器 localStorage 學生資料；目前無雲端資料庫、教師登入及資料同步。",
+  "validation": {
+    "passed": "six local test suites, syntax, root/subpath asset loading and Excel templates",
+    "not_performed": "actual GitHub deployment; fresh browser UI testing; native iPad/Excel/Numbers/Google Sheets verification"
+  },
+  "files": [
+    {
+      "path": ".github/copilot-instructions.md",
+      "size": 969,
+      "sha256": "edc00edf7dd44da99fb0205d22153ecc836a4063ace115422acab28023d9e796"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "size": 1043,
+      "sha256": "e5e4a5a64f65e9b2317ff087ecadfeee4e6866f1b306478270f4b935c1193870"
+    },
+    {
+      "path": ".gitignore",
+      "size": 99,
+      "sha256": "d7d21b0f077c810c6178040206437e2cfc3287cb00f1bcbc05037607c7ff8e34"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "size": 106,
+      "sha256": "d6552c65d88ae6f02439af2e274d9aac9d70b68c52dfe47e743f193f70053fe7"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "size": 3800,
+      "sha256": "cb804bfef9a3904ea011a5ed410c5a89f56b8daffe9308758b7ac4ff4896a75e"
+    },
+    {
+      "path": "README.md",
+      "size": 4175,
+      "sha256": "2bb7ea249a758d70bc58e14d90aa006bdc6c6669eeae30ac5b8f1840c5c72f0a"
+    },
+    {
+      "path": "dist/app.js",
+      "size": 101658,
+      "sha256": "e7c2c4d8afb24be9d393646afa23986fa24a3f7cc1cccbd434807066caa6d246"
+    },
+    {
+      "path": "dist/forecast-excel-grid.js",
+      "size": 7201,
+      "sha256": "c679fc8b6098f7f85e5723ab20afa3cb56c296c6da7b1b540895cf10cf34940b"
+    },
+    {
+      "path": "dist/forecast-export.js",
+      "size": 9100,
+      "sha256": "76f52576d5ee9b6816d895f44391c19910ce5fbea6ca41a9595db0023c208efc"
+    },
+    {
+      "path": "dist/forecast-template.xlsx",
+      "size": 121865,
+      "sha256": "07b5d64ea17208cd49272686d1e4755908cf941f45604c11fcb1ff5dc0e54b22"
+    },
+    {
+      "path": "dist/forecast.js",
+      "size": 9992,
+      "sha256": "8a97c5f90c27800c72f84048a0bc4836555c4471ed87f19d50d77f5d080b89a5"
+    },
+    {
+      "path": "dist/goal-planner.js",
+      "size": 12668,
+      "sha256": "e06ad22f234f18dece3b254dd8032659201158f311454145d8e0be8447700a80"
+    },
+    {
+      "path": "dist/holidays.js",
+      "size": 1658,
+      "sha256": "cf5557a2310cba2131a922f01fa24bc638e07e04152b03d4cd96544a57d4a68d"
+    },
+    {
+      "path": "dist/index.html",
+      "size": 627,
+      "sha256": "c24c12c54d17d860f583829367edbe9fe61c7d1ae2bfb7edfc8b34f5eefc4535"
+    },
+    {
+      "path": "dist/model.js",
+      "size": 22430,
+      "sha256": "970e30100cb9a1c0dedb89305d3c24882347bb06c1756adde13e3d8ff97da801"
+    },
+    {
+      "path": "dist/monthly-report-template.xlsx",
+      "size": 64958,
+      "sha256": "4bcf1a17116fe27f2ca42c9d5e296ff9dd6b1c059a9e1854fffa11f265fa9df8"
+    },
+    {
+      "path": "dist/monthly-report.js",
+      "size": 12599,
+      "sha256": "54d90f0285cb87b2a74590adb60833fa5f37ac0e036a115ce844afb46e4e8468"
+    },
+    {
+      "path": "dist/performance.js",
+      "size": 2540,
+      "sha256": "1722417a937b3c35096b299acbf0cd2af14c37501f223ab154883478dbecc414"
+    },
+    {
+      "path": "dist/record-order.js",
+      "size": 1655,
+      "sha256": "7afc9e2ad4de73e1d8563e9425d6ad80a02e3124d62fe155b551f682bca4a85e"
+    },
+    {
+      "path": "dist/styles.css",
+      "size": 29906,
+      "sha256": "a82598ade0379da4f240c8f70a1cfcbe56e8bcc16d6261bc26aee7a3eaad5317"
+    },
+    {
+      "path": "docs/DATA-MIGRATION.md",
+      "size": 2115,
+      "sha256": "2ee578600d960edd6f49f6ba1acaaa0ff8a819695b0cfeb0df86671408c3f6dc"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "size": 1315,
+      "sha256": "d99d745203436990a6c851392c771819baf1b1ed953c2eb67bb7896c8053baf8"
+    },
+    {
+      "path": "package.json",
+      "size": 322,
+      "sha256": "ad411d2baf4d0d1b6437754481eee5c545aede9d6bc6cda827bae5894abad346"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "size": 1700,
+      "sha256": "a86209c7cf72639c5af1b34b8285222e3eda80c5d5367800e52b207290830cfa"
+    },
+    {
+      "path": "scripts/test.mjs",
+      "size": 780,
+      "sha256": "bb12346adfffb4d38af2139fc89e692396e85868eec43560fe77e3a48f179473"
+    },
+    {
+      "path": "tests/forecast-export.mjs",
+      "size": 4078,
+      "sha256": "d36819326f3b0eaec20810ccacd2aa9baf8caeaadcf2f1df91abede7ff26041a"
+    },
+    {
+      "path": "tests/forecast.mjs",
+      "size": 4765,
+      "sha256": "812e4a9742d9bb66700e96f73c1b19c0d2e0d9db38356101187f9a0dbbd389d8"
+    },
+    {
+      "path": "tests/goal-planner.mjs",
+      "size": 4756,
+      "sha256": "59668726af0c014ff64dbdbe9bcba57377695eb97f81f5b25b64fa48632a8e1c"
+    },
+    {
+      "path": "tests/monthly-report.mjs",
+      "size": 5938,
+      "sha256": "704af7a00524a53b331c55f4162c921aba8af63ebabb94e0c790a31b79e82833"
+    },
+    {
+      "path": "tests/package.mjs",
+      "size": 1303,
+      "sha256": "bfead6cd66e99c7374363404251f5282daaaed268ff56f52327041fbb402b7da"
+    },
+    {
+      "path": "tests/record-order.mjs",
+      "size": 1414,
+      "sha256": "d57a72e7284d59ee860b426e9f2626e376fab64c0bfb14d146d2e911b385f2a4"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "learning-progress-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "學習進度簿：教材、作業、學診、排程、報表與進度預測",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/test.mjs"
+  }
+}
