@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {compareRecordGroups,compareRecordRows} from '../dist/record-order.js';
+const today='2026-12-05';
+const r=(date,from,completed=false)=>({date,from,level:'6A',attempt:1,completed});
+const rows=[r('2026-12-12',31),r('2026-12-01',36,true),r('',39),r(today,38)];
+const sort=order=>[...rows].sort((a,b)=>compareRecordRows(a,b,order,today)).map(r=>r.from);
+assert.deepEqual(sort('asc'),[36,38,31,39]);
+assert.deepEqual(sort('desc'),[31,38,36,39]);
+assert.deepEqual(sort('priority'),[38,31,36,39]);
+assert.deepEqual(sort('material'),[31,36,38,39]);
+const groups=[{key:'future',level:'6A',from:91,rows:[r('2026-12-12',91)]},{key:'today',level:'6A',from:31,rows:[r(today,31),r('2026-12-25',34)]},{key:'current',level:'6A',from:41,current:true,rows:[]},{key:'past',level:'6A',from:1,rows:[r('2026-11-01',1,true)]},{key:'empty',level:'6A',from:11,rows:[]}];
+const keys=mode=>[...groups].sort((a,b)=>compareRecordGroups(a,b,mode,today)).map(g=>g.key);
+assert.deepEqual(keys('priority'),['today','current','future','past','empty']);
+assert.deepEqual(keys('asc'),['past','today','future','empty','current']);
+assert.deepEqual(keys('desc'),['today','future','past','empty','current']);
+assert.deepEqual(keys('material'),['past','empty','today','current','future']);
+console.log('Record sorting passed: dates both ways, today, current progress, material order and undated slots.');
