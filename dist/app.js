@@ -1,3 +1,4 @@
+import { mountLearningAgent } from './learning-agent-ui.js';
 import {
   subjects, levels, patterns, weekdays, nowDate, unitStart, unitKey, pages, uid, weekday,
   dateLabel, longDate, rangeLabel, minutes, durationText, scoreMark, openCorrection, makeSubject,
@@ -878,7 +879,7 @@ function goalDialog(withAnalysis=false) {
   const homeFrom=saved?.homeFrom??idea?.from??unitStart(Math.max(1,currentPage));
   const form=modal(withAnalysis?'表現分析與目標安排':'目標設定',
     '<p class="muted">'+esc(getStudent().name)+' · '+subjects[subjectId]+'</p>'+
-    (withAnalysis?analysisControls(c)+'<div class="analysis-chart-actions">'+button('generate-analysis-charts','分析圖表','sliders','primary')+'<span id="chart-status" role="status" aria-live="polite">選擇期間與階級後，點選產生圖表。</span></div><div id="performance-report">'+renderPerformance(c,{days:30,level:c.level})+'</div><h3 class="report-heading">目標與安排</h3>':'')+
+    (withAnalysis?analysisControls(c)+'<div class="analysis-chart-actions">'+button('generate-analysis-charts','分析圖表','sliders','primary')+'<span id="chart-status" role="status" aria-live="polite">選擇期間與階級後，點選產生圖表。</span></div><div id="performance-report">'+renderPerformance(c,{days:30,level:c.level})+'</div><div id="learning-agent"></div><h3 class="report-heading">目標與安排</h3>':'')+
     '<div data-plan-options>'+fieldset('目前進度','<div class="fields">'+field('目前階級',select('currentLevel',levelOptions(currentLevel)))+field('已完成到第幾張',input('currentPage','number',currentPage,'required min="0" max="200" step="1"'))+'</div><p class="muted">填 0 表示從第 1 張開始。採用進度表時會同步更新這個起點，既有作答紀錄會保留。</p>')+
     '<div class="fields">'+field('開始日期',input('start','date',saved?.start??today,'required'))+field('目標日期',input('deadline','date',saved?.deadline??addDays(today,30),'required'))+'</div>'+
     '<div class="fields">'+field('目標階級',select('targetLevel',levelOptions(saved?.targetLevel??c.level)))+field('目標做到第幾張',input('targetPage','number',saved?.targetPage??Math.min(200,Math.ceil((progress(c)+20)/10)*10),'required min="1" max="200" step="1"'))+'</div>'+
@@ -962,6 +963,11 @@ function goalDialog(withAnalysis=false) {
     form.querySelector('#performance-report').innerHTML=renderPerformance(c,options);
     form.querySelector('#chart-status').textContent='圖表已產生，可依目前範圍重新產生。';
   });
+  if(withAnalysis)mountLearningAgent(form.querySelector('#learning-agent'),{course:c,today,holidays:getHolidays(),scope:()=>({days:form.elements.analysisDays.value,level:form.elements.analysisLevel.value}),save:mutate=>{
+    const backup=structuredClone(c),error=mutate();if(error)return error;
+    if(!persist()){for(const key of Object.keys(c))delete c[key];Object.assign(c,backup);return '無法儲存，這次操作已撤回。請先匯出備份或檢查瀏覽器儲存空間。';}
+    render();return '';
+  }});
   toggleOptions();
   if(preview)draw();else if(withAnalysis)form.querySelector('[data-action=preview-goal]').click();
 }
