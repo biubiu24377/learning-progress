@@ -1,3 +1,4 @@
+import { deleteStudentData } from './student-management.js';
 import { mountLearningAgent } from './learning-agent-ui.js';
 import {
   subjects, levels, patterns, weekdays, nowDate, unitStart, unitKey, pages, uid, weekday,
@@ -93,7 +94,10 @@ function studentList() {
 }
 function render() {
   const student=getStudent();
-  if (!student) return;
+  if (!student) {
+    root.innerHTML='<aside class="sidebar"><div class="brand"><span class="brand-mark">'+icon('book')+'</span><div><strong>學習進度簿</strong><small>教材與課程管理</small></div></div><div class="side-heading"><span>學生名單</span>'+button('new-student','新增學生','plus','ghost compact')+'</div></aside><div class="workspace"><header class="top"><strong>學習進度簿</strong></header><main id="main"><section class="panel panel-pad"><h1>尚無學生資料</h1><p class="muted">新增學生後即可設定科目、教材進度與上課安排。</p>'+button('new-student','新增第一位學生','plus','primary')+'</section></main></div>';
+    return;
+  }
   const enrolled=Object.entries(student.courses).filter(([,c])=>isCourseActive(c));
   if(!enrolled.some(([id])=>id===subjectId))subjectId=enrolled[0]?.[0]||'math';
   const c=course();
@@ -225,6 +229,26 @@ const input=(name,type,value,attrs='')=>'<input name="'+name+'" type="'+type+'" 
 const select=(name,options,attrs='')=>'<select name="'+name+'" '+attrs+'>'+options+'</select>';
 const fieldset=(label,html)=>'<div class="form-section"><div class="section-label">'+esc(label)+'</div>'+html+'</div>';
 const checkboxDays=(name,values)=>'<div class="pick-days">'+[1,2,3,4,5,6,0].map(day=>'<label><input type="checkbox" name="'+name+'" value="'+day+'" '+(values.includes(day)?'checked':'')+'>週'+weekdays[day]+'</label>').join('')+'</div>';
+function deleteStudentDialog(student) {
+  const recordCount=Object.values(student.courses||{}).reduce((sum,c)=>sum+(c.records?.length||0),0);
+  modal('刪除學生資料',
+    '<p>即將刪除學生：<strong>'+esc(student.name)+'</strong>（'+esc(student.grade)+'）</p>'+
+    '<p class="notice">將一併刪除此學生所有科目的教材、成績、作答時間、訂正、作業排程、目標、分析與教師決策，以及歷月報表資料。共 '+recordCount+' 份教材／學診紀錄。其他學生不受影響。</p>'+
+    '<p class="muted">刪除後無法直接復原。此操作會儲存在目前瀏覽器。</p>'+
+    field('請完整輸入學生姓名以確認',input('confirmationName','text','','required autocomplete="off"'))+
+    '<label class="plan-check"><input type="checkbox" name="confirmDelete" required>我確認要刪除這位學生及其相關資料</label>',
+    fd=>{
+      if(!fd.has('confirmDelete'))return '請先勾選確認刪除。';
+      const result=deleteStudentData(data,student.id,fd.get('confirmationName'));
+      if(result.error)return result.error;
+      const previous=data;data=result.data;
+      if(!persist()){data=previous;return '儲存失敗，未刪除學生資料。請檢查瀏覽器儲存空間後重試。';}
+      search='';studentDay='all';subjectId='math';selectedLevel='';historyFilter='all';reportStudent='all';closedUnits.clear();
+      closeModal();render();toast('已刪除學生「'+student.name+'」及相關資料');
+    },{save:'確認刪除學生'});
+  dialog.querySelector('[type=submit]').className='btn danger';
+}
+
 function editStudent(student=null) {
   const form=modal(student?'學生資料':'新增學生',
     '<div class="fields">'+field('學生姓名',input('name','text',student?.name,'required maxlength="40"'))+
@@ -266,7 +290,10 @@ function editStudent(student=null) {
       selectedLevel='';
       closeModal();
       commit(student?'學生資料已更新':'已新增學生');
-    });
+    },{remove:student?'刪除學生':null});
+  if(student)form.querySelector('[data-action=remove]').addEventListener('click',event=>{
+    event.stopPropagation();deleteStudentDialog(student);
+  });
   const updateSubjects=()=>{
     const selected=new Set([...form.querySelectorAll('[name=enrolled-subject]:checked')].map(el=>el.value));
     for(const section of form.querySelectorAll('[data-course-config]')){
